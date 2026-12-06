@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q2 - Student Form Validator</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 460px; margin: 40px auto; padding: 0 16px; }
+    .field { margin-bottom: 14px; }
+    label { display: block; font-weight: bold; margin-bottom: 4px; }
+    input { width: 100%; padding: 8px; box-sizing: border-box; border: 2px solid #ccc; border-radius: 4px; outline: none; }
+    small { display: block; margin-top: 4px; min-height: 16px; }
+    button { padding: 10px 18px; cursor: pointer; }
+    #formStatus { margin-top: 14px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h2>Student Registration Form</h2>
+  <form id="studentForm" novalidate>
+    <div class="field">
+      <label for="name">Name</label>
+      <input type="text" id="name" placeholder="e.g., Alice Johnson" />
+      <small id="nameError"></small>
+    </div>
+    <div class="field">
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="example@domain.com" />
+      <small id="emailError"></small>
+    </div>
+    <div class="field">
+      <label for="phone">Phone (10 digits)</label>
+      <input type="text" id="phone" placeholder="9876543210" />
+      <small id="phoneError"></small>
+    </div>
+    <div class="field">
+      <label for="password">Password</label>
+      <input type="password" id="password" placeholder="1 uppercase, 1 number, 1 special char" />
+      <small id="passwordError"></small>
+    </div>
+    <button type="submit">Register</button>
+    <p id="formStatus"></p>
+  </form>
+
+  <script src="q2_student_form.js"></script>
+</body>
+</html>
