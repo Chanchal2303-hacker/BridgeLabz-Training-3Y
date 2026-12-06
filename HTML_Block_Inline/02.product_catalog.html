@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Online Store - Product Catalog</title>
+</head>
+<body>
+    <!-- Store Header -->
+    <header>
+        <h1>TechGear Online Store</h1>
+        <p>Browse our latest electronics and accessories catalog.</p>
+    </header>
+
+    <main>
+        <!-- Product Catalog Table using colspan and rowspan -->
+        <table border="1" cellpadding="8" cellspacing="0">
+            <caption><strong>Product Catalog - Featured Items</strong></caption>
+            <thead>
+                <tr>
+                    <th>Category</th>
+                    <th>Product Image</th>
+                    <th>Product Name</th>
+                    <th>Description</th>
+                    <th>Price</th>
+                    <th>Availability</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Electronics category row spanning 2 products -->
+                <tr>
+                    <td rowspan="2"><strong>Audio &amp; Accessories</strong></td>
+                    <td>
+                        <img
+                            src="https://via.placeholder.com/100x80?text=Headphones"
+                            alt="Wireless Over-Ear Headphones"
+                            width="100"
+                            height="80"
+                        >
+                    </td>
+                    <td>Wireless Over-Ear Headphones</td>
+                    <td>Noise-isolating Bluetooth headphones with 30-hour battery life.</td>
+                    <td>$79.99</td>
+                    <td>In Stock</td>
+                </tr>
+                <tr>
+                    <td>
+                        <img
+                            src="https://via.placeholder.com/100x80?text=Speaker"
+                            alt="Portable Bluetooth Speaker"
+                            width="100"
+                            height="80"
+                        >
+                    </td>
+                    <td>Portable Bluetooth Speaker</td>
+                    <td>Compact waterproof speaker with rich bass and USB-C charging.</td>
+                    <td>$45.00</td>
+                    <td>In Stock</td>
+                </tr>
+                <!-- Banner row spanning all columns -->
+                <tr>
+                    <td colspan="6" align="center"><strong>Computing &amp; Peripherals</strong></td>
+                </tr>
+                <tr>
+                    <td rowspan="2"><strong>Peripherals</strong></td>
+                    <td>
+                        <img
+                            src="https://via.placeholder.com/100x80?text=Keyboard"
+                            alt="Mechanical Gaming Keyboard"
+                            width="100"
+                            height="80"
+                        >
+                    </td>
+                    <td>Mechanical Keyboard</td>
+                    <td>Tactile switches with full anti-ghosting key layout for fast typing.</td>
+                    <td>$64.50</td>
+                    <td>Limited Stock</td>
+                </tr>
+                <tr>
+                    <td>
+                        <img
+                            src="https://via.placeholder.com/100x80?text=Mouse"
+                            alt="Ergonomic Wireless Mouse"
+                            width="100"
+                            height="80"
+                        >
+                    </td>
+                    <td>Ergonomic Wireless Mouse</td>
+                    <td>Precision optical sensor mouse with adjustable DPI settings.</td>
+                    <td>$29.99</td>
+                    <td>Out of Stock</td>
+                </tr>
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="6"><small>Prices are inclusive of standard taxes. Free shipping on orders above $50.</small></td>
+                </tr>
+            </tfoot>
+        </table>
+    </main>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Course Registration Form</title>
+</head>
+<body>
+    <!-- Page Header -->
+    <header>
+        <h1>BridgeLabz Training - Course Registration</h1>
+        <p>Complete the form below to enroll in an upcoming technical batch.</p>
+    </header>
+
+    <main>
+        <!-- Registration Form using fieldset, legend, select, and input fields -->
+        <section>
+            <h2>Student Enrollment Form</h2>
+            <form action="#" method="post">
+                <fieldset>
+                    <legend>Personal Details</legend>
+
+                    <p>
+                        <label for="student-name">Full Name:</label><br>
+                        <input type="text" id="student-name" name="student_name" placeholder="Chanchal Kushwah" required>
+                    </p>
+
+                    <p>
+                        <label for="student-email">Email Address:</label><br>
+                        <input type="email" id="student-email" name="student_email" placeholder="chanchal@example.com" required>
+                    </p>
+                </fieldset>
+
+                <br>
+
+                <fieldset>
+                    <legend>Course Selection</legend>
+
+                    <p>
+                        <label for="course-select">Select a Course:</label><br>
+                        <select id="course-select" name="course" required>
+                            <option value="">-- Choose a Course --</option>
+                            <option value="html-fundamentals">HTML5 &amp; Semantic Web Design</option>
+                            <option value="javascript-core">JavaScript Programming Fundamentals</option>
+                            <option value="fullstack-dev">Full-Stack Web Engineering</option>
+                            <option value="data-structures">Data Structures &amp; Algorithms</option>
+                        </select>
+                    </p>
+
+                    <p>
+                        <button type="submit">Submit Registration</button>
+                        <button type="reset">Clear Form</button>
+                    </p>
+                </fieldset>
+            </form>
+        </section>
+
+        <!-- Available Course Schedules Table -->
+        <section>
+            <h2>Available Course Schedules</h2>
+            <table border="1" cellpadding="6" cellspacing="0">
+                <caption>Upcoming Batch Timings</caption>
+                <thead>
+                    <tr>
+                        <th>Course</th>
+                        <th>Day</th>
+                        <th>Time</th>
+                        <th>Instructor</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>HTML5 &amp; Semantic Web Design</td>
+                        <td>Monday &amp; Wednesday</td>
+                        <td>10:00 AM &ndash; 12:00 PM</td>
+                        <td>Prof. Ananya Sharma</td>
+                    </tr>
+                    <tr>
+                        <td>JavaScript Programming Fundamentals</td>
+                        <td>Tuesday &amp; Thursday</td>
+                        <td>02:00 PM &ndash; 04:00 PM</td>
+                        <td>Mr. Rohan Verma</td>
+                    </tr>
+                    <tr>
+                        <td>Full-Stack Web Engineering</td>
+                        <td>Saturday &amp; Sunday</td>
+                        <td>11:00 AM &ndash; 02:00 PM</td>
+                        <td>Ms. Priya Nair</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+</body>
+</html>
