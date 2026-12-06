@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q9 - Multi-JQuery Widgets</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: #f1f5f9; color: #0f172a; }
+    header, main, footer { max-width: 960px; margin: 1.5rem auto; padding: 1.25rem 1.5rem; background: #fff; border-radius: 12px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06); }
+    .version-bar { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem; }
+    .ver-pill { padding: 0.35rem 0.85rem; border-radius: 999px; font-weight: 600; font-size: 0.85rem; background: #dbeafe; color: #1e40af; }
+    .ver-pill.v2 { background: #ede9fe; color: #5b21b6; }
+    .carousel-box { padding: 1.25rem; border-radius: 10px; background: #0f172a; color: #fff; margin-bottom: 1.25rem; }
+    .carousel-slide { display: none; padding: 1rem; border-radius: 8px; background: #1e293b; text-align: center; font-size: 1.1rem; }
+    .carousel-slide.active { display: block; }
+    .carousel-controls { display: flex; justify-content: space-between; align-items: center; margin-top: 0.8rem; }
+    button { padding: 0.5rem 0.95rem; border: none; border-radius: 8px; background: #2563eb; color: #fff; font-weight: 600; cursor: pointer; }
+    button.v2-btn { background: #7c3aed; }
+    .widget-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 0.85rem; margin: 1rem 0; }
+    .widget-card { position: relative; padding: 1rem; border: 2px solid #cbd5e1; border-radius: 10px; background: #f8fafc; cursor: pointer; }
+    .widget-card.active-widget { border-color: #2563eb; background: #eff6ff; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2); }
+    #tooltipBox { display: none; position: fixed; padding: 0.45rem 0.75rem; background: #1e293b; color: #fff; border-radius: 6px; font-size: 0.82rem; pointer-events: none; z-index: 100; }
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); align-items: center; justify-content: center; z-index: 200; }
+    .modal-card { width: min(440px, 90%); background: #fff; padding: 1.5rem; border-radius: 12px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Multi-jQuery Dashboard Widgets</h1>
+    <p>Running jQuery 1.12.4 and jQuery 3.7.1 side-by-side using <code>jQuery.noConflict(true)</code>.</p>
+  </header>
+
+  <main>
+    <div class="version-bar">
+      <span id="v1Badge" class="ver-pill">Version 1: loading...</span>
+      <span id="v2Badge" class="ver-pill v2">Version 2: loading...</span>
+    </div>
+
+    <!-- Version 1 Carousel -->
+    <section class="carousel-box" aria-label="Carousel Slider (jQuery v1)">
+      <h2>1. Carousel Slider (Controlled by jQuery v1)</h2>
+      <div id="carouselTrack">
+        <div class="carousel-slide active">Slide 1: Real-Time Server Uptime &mdash; 99.98%</div>
+        <div class="carousel-slide">Slide 2: Active Deployments Today &mdash; 14 Releases</div>
+        <div class="carousel-slide">Slide 3: API Latency Average &mdash; 42 ms</div>
+        <div class="carousel-slide">Slide 4: Total Registered Learners &mdash; 12,480</div>
+        <div class="carousel-slide">Slide 5: Security Audit Status &mdash; All Clear</div>
+      </div>
+      <div class="carousel-controls">
+        <button type="button" id="prevSlideBtn">&larr; Previous</button>
+        <span id="slideIndicator">Slide 1 of 5</span>
+        <button type="button" id="nextSlideBtn">Next &rarr;</button>
+      </div>
+    </section>
+
+    <!-- Version 1 Active Widget + Version 2 Tooltips & Modal -->
+    <section aria-label="Dashboard Widgets">
+      <h2>2. Widgets (v1 Highlights Active Widget &bull; v2 Attaches Hover Tooltips &amp; Notification Modal)</h2>
+      <button type="button" id="openModalBtn" class="v2-btn">Open Notification Modal (jQuery v2)</button>
+
+      <div class="widget-grid">
+        <article class="widget-card active-widget" data-tooltip="CPU usage is steady at 28% across all nodes.">
+          <h3>CPU Load</h3>
+          <p>28% Average</p>
+        </article>
+        <article class="widget-card" data-tooltip="Memory allocation: 6.4 GB of 16 GB used.">
+          <h3>Memory</h3>
+          <p>6.4 GB / 16 GB</p>
+        </article>
+        <article class="widget-card" data-tooltip="Error rate dropped by 12% compared to yesterday.">
+          <h3>Error Rate</h3>
+          <p>0.03%</p>
+        </article>
+        <article class="widget-card" data-tooltip="Queue worker processed 4,210 background jobs.">
+          <h3>Job Queue</h3>
+          <p>4,210 Done</p>
+        </article>
+        <article class="widget-card" data-tooltip="Database replication lag is under 15 ms.">
+          <h3>DB Sync</h3>
+          <p>12 ms Lag</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div id="tooltipBox" role="tooltip"></div>
+
+  <div id="notificationModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <h2 id="modalTitle">System Notification (jQuery v2)</h2>
+      <p>Both jQuery 1.12.4 and jQuery 3.7.1 are operating simultaneously without overwriting each other's <code>$</code> reference.</p>
+      <button type="button" id="closeModalBtn" class="v2-btn">Dismiss Notification</button>
+    </div>
+  </div>
+
+  <footer>
+    <small>Assignment 9 &bull; Q9: Multi-JQuery Widgets (1.12.4 + 3.7.1 with noConflict)</small>
+  </footer>
+
+  <!-- Load jQuery Version 1 (1.12.4) and isolate it immediately -->
+  <script src="https://code.jquery.com/jquery-1.12.4.min.js"></script>
+  <script>
+    var $jq1 = jQuery.noConflict(true);
+  </script>
+
+  <!-- Load jQuery Version 2 (3.7.1) -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="q9_multi_jquery_widgets.js"></script>
+</body>
+</html>

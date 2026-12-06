@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q6 - Event Subscription Panel</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; }
+    header, main, footer { max-width: 860px; margin: 1.5rem auto; padding: 1.25rem 1.5rem; background: #fff; border-radius: 12px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06); }
+    .master-controls, .add-topic-bar { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin-bottom: 1rem; }
+    input[type="text"] { flex: 1; min-width: 220px; padding: 0.55rem 0.75rem; border: 1px solid #cbd5e1; border-radius: 8px; }
+    button { padding: 0.5rem 0.95rem; border: none; border-radius: 8px; background: #2563eb; color: #fff; font-weight: 600; cursor: pointer; }
+    button.danger { background: #dc2626; }
+    button.secondary { background: #475569; }
+    .status-pill { padding: 0.35rem 0.8rem; border-radius: 999px; font-weight: 600; font-size: 0.85rem; background: #dcfce7; color: #166534; }
+    .status-pill.disabled { background: #fee2e2; color: #991b1b; }
+    .topic-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.7rem; }
+    .topic-item { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.85rem 1rem; border: 1px solid #e2e8f0; border-radius: 10px; background: #f8fafc; }
+    .topic-item.subscribed { border-color: #2563eb; background: #eff6ff; }
+    .topic-actions { display: flex; gap: 0.5rem; }
+    #feedbackArea { margin-top: 1rem; min-height: 2.5rem; }
+    .toast { padding: 0.7rem 1rem; border-radius: 8px; background: #ecfdf5; border: 1px solid #34d399; color: #065f46; font-weight: 500; margin-bottom: 0.4rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Event Subscription Panel</h1>
+    <p>Manage notification preferences, dynamically add topics with <code>.on()</code>, and detach handlers with <code>.off()</code>.</p>
+  </header>
+
+  <main>
+    <section aria-label="Notification Settings">
+      <div class="master-controls">
+        <button type="button" id="subscribeAllBtn">Subscribe (Enable Notifications)</button>
+        <button type="button" id="unsubscribeAllBtn" class="secondary">Unsubscribe (Disable Notifications)</button>
+        <span id="notificationStatus" class="status-pill">Notifications: Enabled</span>
+      </div>
+
+      <div class="add-topic-bar">
+        <input type="text" id="newTopicInput" placeholder="Enter a new subscription topic (e.g., GraphQL Summit)" />
+        <button type="button" id="addTopicBtn">Add New Topic</button>
+      </div>
+
+      <ul id="topicList" class="topic-list">
+        <li class="topic-item subscribed">
+          <span class="topic-title">JavaScript &amp; ES2025 Weekly</span>
+          <div class="topic-actions">
+            <button type="button" class="toggle-sub-btn">Subscribed</button>
+            <button type="button" class="remove-sub-btn danger">Remove</button>
+          </div>
+        </li>
+        <li class="topic-item subscribed">
+          <span class="topic-title">Frontend Architecture Digest</span>
+          <div class="topic-actions">
+            <button type="button" class="toggle-sub-btn">Subscribed</button>
+            <button type="button" class="remove-sub-btn danger">Remove</button>
+          </div>
+        </li>
+        <li class="topic-item">
+          <span class="topic-title">Cloud &amp; DevOps Workshops</span>
+          <div class="topic-actions">
+            <button type="button" class="toggle-sub-btn secondary">Subscribe</button>
+            <button type="button" class="remove-sub-btn danger">Remove</button>
+          </div>
+        </li>
+        <li class="topic-item subscribed">
+          <span class="topic-title">UI/UX Accessibility Alerts</span>
+          <div class="topic-actions">
+            <button type="button" class="toggle-sub-btn">Subscribed</button>
+            <button type="button" class="remove-sub-btn danger">Remove</button>
+          </div>
+        </li>
+        <li class="topic-item">
+          <span class="topic-title">Open Source Hackathon Updates</span>
+          <div class="topic-actions">
+            <button type="button" class="toggle-sub-btn secondary">Subscribe</button>
+            <button type="button" class="remove-sub-btn danger">Remove</button>
+          </div>
+        </li>
+      </ul>
+
+      <div id="feedbackArea" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer>
+    <small>Assignment 9 &bull; Q6: Event Subscription Panel (jQuery 3.7.1)</small>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="q6_event_subscription_panel.js"></script>
+</body>
+</html>

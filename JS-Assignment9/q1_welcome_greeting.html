@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q1 - Welcome Page Greeting</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: #f4f7fb; color: #1e293b; }
+    header, main, footer { max-width: 760px; margin: 1.5rem auto; padding: 1.25rem 1.5rem; background: #ffffff; border-radius: 12px; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08); }
+    header { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #ffffff; }
+    h1, h2 { margin-top: 0; }
+    .greeting-box { padding: 1.25rem; border-radius: 10px; background: #eff6ff; border-left: 5px solid #2563eb; cursor: pointer; transition: transform 0.15s ease; }
+    .greeting-box:hover { transform: translateY(-2px); }
+    .welcome-msg { margin-top: 1rem; padding: 1rem; background: #f8fafc; border: 1px dashed #94a3b8; border-radius: 8px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
+    button { padding: 0.6rem 1.1rem; border: none; border-radius: 8px; background: #2563eb; color: #fff; font-weight: 600; cursor: pointer; }
+    button.secondary { background: #475569; }
+    button:hover { opacity: 0.92; }
+    .highlights { margin-top: 1.25rem; padding-left: 1.25rem; }
+    .highlights li { margin-bottom: 0.4rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Welcome Portal</h1>
+    <p>Dynamic Time-Based Greeting &amp; Motivational Quotes</p>
+  </header>
+
+  <main>
+    <section aria-labelledby="greeting-heading">
+      <h2 id="greeting-heading">Visitor Greeting</h2>
+      <!-- Clicking the greeting element triggers a jQuery alert -->
+      <article id="greetingBox" class="greeting-box" title="Click for greeting alert">
+        <strong id="greetingText">Loading greeting...</strong>
+        <p id="greetingSubtext">Click this greeting card anytime for a quick welcome alert.</p>
+      </article>
+
+      <div class="controls">
+        <button type="button" id="changeGreetingBtn">Change Greeting</button>
+        <button type="button" id="toggleWelcomeBtn" class="secondary">Toggle Welcome Message</button>
+      </div>
+
+      <aside id="welcomeMessage" class="welcome-msg">
+        <p>Welcome to our learning hub! Explore interactive modules, track your daily progress, and stay inspired.</p>
+      </aside>
+    </section>
+
+    <section aria-labelledby="highlights-heading">
+      <h2 id="highlights-heading">Today's Portal Highlights (5 Items)</h2>
+      <ul id="portalHighlights" class="highlights">
+        <li>Morning stand-up schedule updated for 9:30 AM.</li>
+        <li>New jQuery DOM manipulation exercises unlocked.</li>
+        <li>Weekly coding challenge leaderboard is now live.</li>
+        <li>Mentor office hours available from 3:00 PM to 5:00 PM.</li>
+        <li>Weekend hackathon registration closes this Friday.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <small>Assignment 9 &bull; Q1: Welcome Page Greeting (jQuery 3.7.1)</small>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="q1_welcome_greeting.js"></script>
+</body>
+</html>

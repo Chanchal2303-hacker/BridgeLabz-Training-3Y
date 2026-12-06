@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q5 - Team Members Directory</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: #f1f5f9; color: #0f172a; }
+    header, main, footer { max-width: 920px; margin: 1.5rem auto; padding: 1.25rem 1.5rem; background: #fff; border-radius: 12px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06); }
+    .controls { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.25rem; }
+    button { padding: 0.55rem 1rem; border: none; border-radius: 8px; background: #2563eb; color: #fff; font-weight: 600; cursor: pointer; }
+    .department { border: 1px solid #cbd5e1; border-radius: 10px; padding: 1rem; margin-bottom: 1rem; background: #f8fafc; }
+    .dept-header { display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+    .manager { margin: 0.75rem 0; padding: 0.65rem 0.9rem; background: #dbeafe; border-left: 4px solid #1d4ed8; border-radius: 6px; cursor: pointer; font-weight: 600; }
+    .team-list { list-style: none; padding-left: 0; margin: 0.5rem 0 0; }
+    .member-row { margin-bottom: 0.45rem; }
+    .employee { padding: 0.55rem 0.8rem; border-radius: 6px; background: #ffffff; border: 1px solid #e2e8f0; cursor: pointer; }
+    .contact-info { display: none; padding: 0.45rem 0.8rem; font-size: 0.85rem; color: #475569; background: #f1f5f9; border-radius: 0 0 6px 6px; }
+    .highlight-report { background-color: #fef08a !important; border-color: #eab308; }
+    .highlight-sibling { background-color: #dcfce7 !important; border-color: #16a34a; }
+    .dept-active { background-color: #e0e7ff !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Company Team Directory</h1>
+    <p>Click managers to highlight direct reports, hover employees for contact info, click departments to tint members, or pick a random employee to highlight siblings.</p>
+  </header>
+
+  <main>
+    <div class="controls">
+      <button type="button" id="randomEmployeeBtn">Select Random Employee (Highlight Siblings)</button>
+    </div>
+
+    <section class="department" aria-label="Engineering Department">
+      <div class="dept-header">
+        <h2>Engineering Department (Click Header to Style Members)</h2>
+        <button type="button" class="toggle-team-btn">Collapse/Expand Team</button>
+      </div>
+      <div class="manager" data-manager="eng">Manager: Priya Nair (VP Engineering) &mdash; Click to highlight direct reports</div>
+      <ul class="team-list">
+        <li class="member-row">
+          <div class="employee">Aarav Sharma &mdash; Senior Frontend Engineer</div>
+          <div class="contact-info">Email: aarav@company.com | Ext: 201</div>
+        </li>
+        <li class="member-row">
+          <div class="employee">Meera Iyer &mdash; Backend Engineer</div>
+          <div class="contact-info">Email: meera@company.com | Ext: 202</div>
+        </li>
+        <li class="member-row">
+          <div class="employee">Rohan Das &mdash; DevOps Specialist</div>
+          <div class="contact-info">Email: rohan@company.com | Ext: 203</div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="department" aria-label="Product Design Department">
+      <div class="dept-header">
+        <h2>Product Design Department (Click Header to Style Members)</h2>
+        <button type="button" class="toggle-team-btn">Collapse/Expand Team</button>
+      </div>
+      <div class="manager" data-manager="design">Manager: Kabir Verma (Head of Design) &mdash; Click to highlight direct reports</div>
+      <ul class="team-list">
+        <li class="member-row">
+          <div class="employee">Ananya Roy &mdash; UX Researcher</div>
+          <div class="contact-info">Email: ananya@company.com | Ext: 301</div>
+        </li>
+        <li class="member-row">
+          <div class="employee">Vikram Patel &mdash; UI Motion Designer</div>
+          <div class="contact-info">Email: vikram@company.com | Ext: 302</div>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <small>Assignment 9 &bull; Q5: Team Members Directory (jQuery 3.7.1)</small>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="q5_team_members_directory.js"></script>
+</body>
+</html>

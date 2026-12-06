@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q10 - Registration Form Validation</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; }
+    header, main, footer { max-width: 680px; margin: 1.5rem auto; padding: 1.25rem 1.5rem; background: #fff; border-radius: 12px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06); }
+    .form-group { margin-bottom: 1rem; }
+    label { display: block; font-weight: 600; margin-bottom: 0.35rem; }
+    input { width: 100%; box-sizing: border-box; padding: 0.65rem 0.8rem; border: 2px solid #cbd5e1; border-radius: 8px; font-size: 1rem; }
+    .error-msg { color: #dc2626; font-size: 0.85rem; margin-top: 0.3rem; min-height: 1.1rem; }
+    button { padding: 0.7rem 1.3rem; border: none; border-radius: 8px; background: #2563eb; color: #fff; font-size: 1rem; font-weight: 600; cursor: pointer; }
+    #formStatus { margin-top: 1rem; padding: 0.85rem 1rem; border-radius: 8px; display: none; font-weight: 600; }
+    #formStatus.success { display: block; background: #dcfce7; color: #166534; border: 1px solid #22c55e; }
+    .existing-list { margin-top: 1.25rem; padding: 0.9rem 1rem; background: #f1f5f9; border-radius: 8px; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>User Registration</h1>
+    <p>Client-side validation with jQuery: non-empty name, valid &amp; unique email, minimum 8-character password, and dynamic red borders via <code>.css()</code>.</p>
+  </header>
+
+  <main>
+    <form id="registrationForm" novalidate>
+      <div class="form-group">
+        <label for="fullName">Full Name</label>
+        <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" />
+        <div id="nameError" class="error-msg"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" />
+        <div id="emailError" class="error-msg"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password (min 8 characters)</label>
+        <input type="password" id="password" name="password" placeholder="At least 8 characters" />
+        <div id="passwordError" class="error-msg"></div>
+      </div>
+
+      <button type="submit">Register Account</button>
+    </form>
+
+    <div id="formStatus" role="status" aria-live="polite"></div>
+
+    <aside class="existing-list">
+      <strong>Already Registered Emails (for uniqueness testing):</strong>
+      <ul id="registeredEmailsPreview">
+        <li>alice@example.com</li>
+        <li>bob@example.com</li>
+        <li>charlie@example.com</li>
+        <li>diana@example.com</li>
+        <li>evan@example.com</li>
+      </ul>
+    </aside>
+  </main>
+
+  <footer>
+    <small>Assignment 9 &bull; Q10: Registration Form Validation (jQuery 3.7.1)</small>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="q10_registration_validation.js"></script>
+</body>
+</html>

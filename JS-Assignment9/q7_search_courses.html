@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q7 - Search Courses</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: #f1f5f9; color: #0f172a; }
+    header, main, footer { max-width: 860px; margin: 1.5rem auto; padding: 1.25rem 1.5rem; background: #fff; border-radius: 12px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06); }
+    .search-bar { display: flex; gap: 0.75rem; margin-bottom: 1rem; }
+    input[type="search"] { flex: 1; padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 1rem; }
+    button { padding: 0.65rem 1.1rem; border: none; border-radius: 8px; background: #334155; color: #fff; font-weight: 600; cursor: pointer; }
+    .count-banner { margin-bottom: 1rem; font-weight: 600; color: #1d4ed8; }
+    .course-list { list-style: none; padding: 0; display: grid; gap: 0.75rem; }
+    .course-card { padding: 1rem; border: 1px solid #e2e8f0; border-radius: 10px; background: #f8fafc; }
+    .course-title { margin: 0 0 0.35rem; font-size: 1.1rem; }
+    .course-meta { margin: 0; color: #475569; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Online Learning Course Finder</h1>
+    <p>Type to filter courses in real time with <code>.keyup()</code>, highlight matches with <code>.css()</code>, and track match counts.</p>
+  </header>
+
+  <main>
+    <section aria-label="Course Search">
+      <div class="search-bar">
+        <input type="search" id="courseSearchInput" placeholder="Search courses (e.g., JavaScript, React, Python, Cloud)..." />
+        <button type="button" id="clearSearchBtn">Clear Search</button>
+      </div>
+
+      <div id="matchCount" class="count-banner">Showing 6 of 6 courses</div>
+
+      <ul id="courseList" class="course-list">
+        <li class="course-card">
+          <h2 class="course-title">Modern JavaScript &amp; DOM Mastery</h2>
+          <p class="course-meta">Instructor: Neha Kulkarni &bull; 8 Weeks &bull; Beginner</p>
+        </li>
+        <li class="course-card">
+          <h2 class="course-title">Interactive UI with jQuery &amp; AJAX</h2>
+          <p class="course-meta">Instructor: Arjun Mehta &bull; 5 Weeks &bull; Intermediate</p>
+        </li>
+        <li class="course-card">
+          <h2 class="course-title">React &amp; TypeScript Component Systems</h2>
+          <p class="course-meta">Instructor: Kavya Rao &bull; 10 Weeks &bull; Intermediate</p>
+        </li>
+        <li class="course-card">
+          <h2 class="course-title">Python Data Engineering Essentials</h2>
+          <p class="course-meta">Instructor: Siddharth Jain &bull; 9 Weeks &bull; Beginner</p>
+        </li>
+        <li class="course-card">
+          <h2 class="course-title">Node.js REST APIs &amp; Express</h2>
+          <p class="course-meta">Instructor: Pooja Sharma &bull; 6 Weeks &bull; Intermediate</p>
+        </li>
+        <li class="course-card">
+          <h2 class="course-title">Cloud Deployment with Docker &amp; AWS</h2>
+          <p class="course-meta">Instructor: Vivek Menon &bull; 7 Weeks &bull; Advanced</p>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <small>Assignment 9 &bull; Q7: Search Courses (jQuery 3.7.1)</small>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="q7_search_courses.js"></script>
+</body>
+</html>

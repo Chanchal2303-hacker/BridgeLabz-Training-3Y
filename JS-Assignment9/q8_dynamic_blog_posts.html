@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q8 - Dynamic Blog Posts</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; }
+    header, main, footer { max-width: 900px; margin: 1.5rem auto; padding: 1.25rem 1.5rem; background: #fff; border-radius: 12px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06); }
+    .control-panel { display: grid; gap: 0.75rem; margin-bottom: 1.25rem; padding: 1rem; background: #f1f5f9; border-radius: 10px; }
+    .row { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+    input[type="text"] { flex: 1; min-width: 180px; padding: 0.55rem 0.75rem; border: 1px solid #cbd5e1; border-radius: 8px; }
+    button { padding: 0.55rem 0.95rem; border: none; border-radius: 8px; background: #2563eb; color: #fff; font-weight: 600; cursor: pointer; }
+    button.featured { background: #7c3aed; }
+    button.danger { background: #dc2626; }
+    button.tag-btn { background: #0f766e; }
+    .post-list { display: grid; gap: 0.9rem; }
+    .blog-post { padding: 1rem; border: 1px solid #e2e8f0; border-radius: 10px; background: #ffffff; }
+    .blog-post.featured-post { border-left: 5px solid #7c3aed; background: #f5f3ff; }
+    .blog-post.keyword-match { background: #fef9c3; border-color: #eab308; }
+    .tag-pill { display: inline-block; margin: 0.25rem 0.35rem 0.25rem 0; padding: 0.2rem 0.55rem; border-radius: 999px; background: #e0f2fe; color: #0369a1; font-size: 0.78rem; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Blog Admin Panel</h1>
+    <p>Append, prepend, remove posts, insert tags with <code>.before()</code> / <code>.after()</code>, and highlight by keyword.</p>
+  </header>
+
+  <main>
+    <section class="control-panel" aria-label="Blog Management Controls">
+      <div class="row">
+        <input type="text" id="postTitleInput" placeholder="Post title (e.g., Mastering Async JavaScript)" />
+        <input type="text" id="postBodyInput" placeholder="Post summary..." />
+      </div>
+      <div class="row">
+        <button type="button" id="addPostBtn">Add New Post</button>
+        <button type="button" id="prependPostBtn" class="featured">Prepend Featured Post</button>
+        <button type="button" id="removeLastBtn" class="danger">Remove Last Post</button>
+      </div>
+      <div class="row">
+        <input type="text" id="tagInput" placeholder="Tag label (e.g., #jQuery)" />
+        <button type="button" id="addTagBeforeBtn" class="tag-btn">Add Tag (.before())</button>
+        <button type="button" id="addTagAfterBtn" class="tag-btn">Add Tag (.after())</button>
+      </div>
+      <div class="row">
+        <input type="text" id="keywordInput" placeholder="Highlight keyword (e.g., jQuery, API, Performance)" />
+        <button type="button" id="clearHighlightBtn">Clear Keyword Highlight</button>
+      </div>
+    </section>
+
+    <section id="postList" class="post-list" aria-label="Blog Posts">
+      <article class="blog-post">
+        <h3>Understanding jQuery Selectors</h3>
+        <p>Learn how attribute, hierarchy, and filter selectors simplify DOM traversal.</p>
+      </article>
+      <article class="blog-post">
+        <h3>Improving Web Performance in 2026</h3>
+        <p>Reduce layout shifts, optimize images, and defer non-critical scripts.</p>
+      </article>
+      <article class="blog-post">
+        <h3>REST API Design Best Practices</h3>
+        <p>Consistent status codes, pagination, and clear resource naming conventions.</p>
+      </article>
+      <article class="blog-post">
+        <h3>Semantic HTML5 for Accessibility</h3>
+        <p>Using header, nav, main, article, and footer improves screen reader navigation.</p>
+      </article>
+      <article class="blog-post">
+        <h3>Handling Asynchronous Events Cleanly</h3>
+        <p>Patterns for debouncing user input and handling AJAX promises cleanly.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <small>Assignment 9 &bull; Q8: Dynamic Blog Posts (jQuery 3.7.1)</small>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="q8_dynamic_blog_posts.js"></script>
+</body>
+</html>

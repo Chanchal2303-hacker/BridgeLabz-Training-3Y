@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q4 - Special Offer Banner</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; }
+    header, main, footer { max-width: 900px; margin: 1.5rem auto; padding: 1.25rem 1.5rem; background: #fff; border-radius: 12px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06); }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.25rem; }
+    button { padding: 0.5rem 0.9rem; border: none; border-radius: 8px; background: #0f766e; color: #fff; font-weight: 600; cursor: pointer; }
+    button.alt { background: #334155; }
+    .banner-list { display: grid; gap: 0.85rem; }
+    .offer-banner { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 1.25rem; border-radius: 10px; color: #fff; }
+    .offer-banner[data-theme="blue"] { background: linear-gradient(135deg, #2563eb, #1e40af); }
+    .offer-banner[data-theme="purple"] { background: linear-gradient(135deg, #7c3aed, #5b21b6); }
+    .offer-banner[data-theme="green"] { background: linear-gradient(135deg, #059669, #065f46); }
+    .offer-banner[data-theme="amber"] { background: linear-gradient(135deg, #d97706, #92400e); }
+    .offer-banner[data-theme="rose"] { background: linear-gradient(135deg, #e11d48, #9f1239); }
+    .spotlight-box { margin-top: 1.5rem; padding: 1rem; border: 2px dashed #94a3b8; border-radius: 10px; background: #f1f5f9; }
+    .rotator-slide { display: none; padding: 1rem; border-radius: 8px; background: #1e293b; color: #fff; text-align: center; font-weight: 600; }
+    .rotator-slide.active { display: block; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Promotional Offer Banners</h1>
+    <p>Control promotional banners with Hide/Show, Slide Up/Down, Fade In/Fade Out, and automatic 5-second rotation.</p>
+  </header>
+
+  <main>
+    <section aria-label="Banner Controls">
+      <div class="toolbar">
+        <button type="button" id="hideSpecificBtn">Hide Banner #1 &amp; #3</button>
+        <button type="button" id="showAllBtn">Show Hidden Banners</button>
+        <button type="button" id="slideUpBtn" class="alt">Slide Up All</button>
+        <button type="button" id="slideDownBtn" class="alt">Slide Down All</button>
+        <button type="button" id="fadeOutBtn">Fade Out All</button>
+        <button type="button" id="fadeInBtn">Fade In All</button>
+      </div>
+
+      <div class="banner-list">
+        <article id="banner-1" class="offer-banner" data-theme="blue">
+          <div><strong>Flash Deal #1:</strong> 40% OFF Frontend Bootcamp</div>
+          <button type="button" class="hide-single-btn alt">Hide</button>
+        </article>
+        <article id="banner-2" class="offer-banner" data-theme="purple">
+          <div><strong>Bundle Offer #2:</strong> Buy 2 Courses, Get 1 Free</div>
+          <button type="button" class="hide-single-btn alt">Hide</button>
+        </article>
+        <article id="banner-3" class="offer-banner" data-theme="green">
+          <div><strong>Student Perk #3:</strong> Free Cloud Credits with Pro Plan</div>
+          <button type="button" class="hide-single-btn alt">Hide</button>
+        </article>
+        <article id="banner-4" class="offer-banner" data-theme="amber">
+          <div><strong>Weekend Special #4:</strong> Extra 15% Cashback on Workshops</div>
+          <button type="button" class="hide-single-btn alt">Hide</button>
+        </article>
+        <article id="banner-5" class="offer-banner" data-theme="rose">
+          <div><strong>Early Bird #5:</strong> Save $100 on Full-Stack Track</div>
+          <button type="button" class="hide-single-btn alt">Hide</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="spotlight-box" aria-label="Auto-Rotating Spotlight">
+      <h2>Auto-Rotating Banner Spotlight (Every 5 Seconds)</h2>
+      <div id="rotatorStage">
+        <div class="rotator-slide active">Spotlight 1: 40% OFF Frontend Bootcamp — Ends Tonight!</div>
+        <div class="rotator-slide">Spotlight 2: Buy 2 Courses, Get 1 Free — Code: LEARN3</div>
+        <div class="rotator-slide">Spotlight 3: Free Cloud Credits with Pro Plan</div>
+        <div class="rotator-slide">Spotlight 4: Extra 15% Cashback on Weekend Workshops</div>
+        <div class="rotator-slide">Spotlight 5: Save $100 on Full-Stack Track Enrollment</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <small>Assignment 9 &bull; Q4: Special Offer Banner (jQuery 3.7.1)</small>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="q4_special_offer_banner.js"></script>
+</body>
+</html>
