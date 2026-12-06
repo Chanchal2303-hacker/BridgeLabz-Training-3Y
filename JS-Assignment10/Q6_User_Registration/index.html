@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q6 - User Registration With Duplicate Check (Axios)</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: #f1f5f9; color: #0f172a; }
+    header, main, footer { max-width: 680px; margin: 1.5rem auto; padding: 1.25rem 1.5rem; background: #fff; border-radius: 12px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06); }
+    .form-group { margin-bottom: 1rem; }
+    label { display: block; font-weight: 600; margin-bottom: 0.35rem; }
+    input { width: 100%; box-sizing: border-box; padding: 0.65rem 0.8rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 1rem; }
+    button { padding: 0.7rem 1.25rem; border: none; border-radius: 8px; background: #2563eb; color: #fff; font-size: 1rem; font-weight: 600; cursor: pointer; }
+    #feedbackMessage { display: none; margin-top: 1rem; padding: 0.85rem 1rem; border-radius: 8px; font-weight: 600; }
+    #feedbackMessage.error { display: block; background: #fee2e2; color: #991b1b; border: 1px solid #f87171; }
+    #feedbackMessage.success { display: block; background: #dcfce7; color: #166534; border: 1px solid #22c55e; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>User Registration</h1>
+    <p>Checks for duplicate email via Axios <code>GET /users?email=...</code> before submitting <code>POST /users</code>.</p>
+  </header>
+
+  <main>
+    <form id="registrationForm">
+      <div class="form-group">
+        <label for="nameInput">Full Name</label>
+        <input type="text" id="nameInput" required placeholder="Enter full name" />
+      </div>
+
+      <div class="form-group">
+        <label for="emailInput">Email Address</label>
+        <input type="email" id="emailInput" required placeholder="e.g., alice@gmail.com (duplicate) or newuser@gmail.com" />
+      </div>
+
+      <div class="form-group">
+        <label for="passwordInput">Password</label>
+        <input type="password" id="passwordInput" minlength="6" required placeholder="Enter password" />
+      </div>
+
+      <button type="submit">Register User</button>
+    </form>
+
+    <div id="feedbackMessage" role="status" aria-live="polite"></div>
+  </main>
+
+  <footer>
+    <small>Assignment 10 &bull; Q6: User Registration With Duplicate Check (Port 3006)</small>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

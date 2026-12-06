@@ -1,0 +1,24 @@
+{
+  "users": [
+    { "id": 1, "name": "Alice Johnson", "role": "Customer" },
+    { "id": 2, "name": "Bob Smith", "role": "Customer" },
+    { "id": 3, "name": "Charlie Lee", "role": "Admin" },
+    { "id": 4, "name": "Diana Patel", "role": "Customer" },
+    { "id": 5, "name": "Evan Thomas", "role": "Moderator" }
+  ],
+  "orders": [
+    { "id": 101, "userId": 1, "total": 129.99, "status": "Delivered" },
+    { "id": 102, "userId": 2, "total": 89.50, "status": "Shipped" },
+    { "id": 103, "userId": 4, "total": 329.00, "status": "Processing" },
+    { "id": 104, "userId": 1, "total": 49.00, "status": "Delivered" },
+    { "id": 105, "userId": 5, "total": 148.99, "status": "Delivered" },
+    { "id": 106, "userId": 2, "total": 75.25, "status": "Pending" }
+  ],
+  "products": [
+    { "id": 1, "name": "Wireless Headphones", "stock": 42 },
+    { "id": 2, "name": "Mechanical Keyboard", "stock": 19 },
+    { "id": 3, "name": "4K Monitor", "stock": 11 },
+    { "id": 4, "name": "Ergonomic Mouse", "stock": 58 },
+    { "id": 5, "name": "USB-C Hub", "stock": 34 }
+  ]
+}

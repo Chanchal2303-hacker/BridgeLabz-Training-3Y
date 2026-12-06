@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q1 - Real-Time Live Search (jQuery AJAX)</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; }
+    header, main, footer { max-width: 860px; margin: 1.5rem auto; padding: 1.25rem 1.5rem; background: #fff; border-radius: 12px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06); }
+    input[type="search"] { width: 100%; box-sizing: border-box; padding: 0.75rem 1rem; border: 2px solid #cbd5e1; border-radius: 10px; font-size: 1rem; }
+    #loadingIndicator { display: none; margin-top: 0.75rem; color: #2563eb; font-weight: 600; }
+    .results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 1.25rem; }
+    .product-card { border: 1px solid #e2e8f0; border-radius: 10px; padding: 1rem; background: #f8fafc; text-align: center; }
+    .product-card img { max-width: 120px; height: auto; border-radius: 8px; }
+    .product-price { font-size: 1.1rem; font-weight: 700; color: #16a34a; }
+    .empty-msg { padding: 1.25rem; text-align: center; color: #64748b; font-weight: 600; background: #f1f5f9; border-radius: 10px; }
+    .error-msg { padding: 1rem; color: #991b1b; background: #fee2e2; border-radius: 8px; margin-top: 1rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Product Live Search</h1>
+    <p>Powered by jQuery AJAX &bull; Endpoint: <code>http://localhost:3001/products?q=value</code></p>
+  </header>
+
+  <main>
+    <section aria-label="Search Products">
+      <label for="searchInput" style="display:block;font-weight:600;margin-bottom:0.5rem;">Search Products</label>
+      <input type="search" id="searchInput" placeholder="Type product name (e.g., Keyboard, Mouse, SSD)..." />
+      <div id="loadingIndicator" role="status" aria-live="polite">Loading products...</div>
+      <div id="resultsContainer" class="results-grid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <small>Assignment 10 &bull; Q1: Real-Time Live Search (Port 3001)</small>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

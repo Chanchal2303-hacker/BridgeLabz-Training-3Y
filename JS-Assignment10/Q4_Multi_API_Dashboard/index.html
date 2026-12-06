@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q4 - Multi-API Dashboard (Fetch + Promise.all)</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: #f1f5f9; color: #0f172a; }
+    header, main, footer { max-width: 920px; margin: 1.5rem auto; padding: 1.25rem 1.5rem; background: #fff; border-radius: 12px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06); }
+    #warningBanner { display: none; padding: 0.85rem 1rem; margin-bottom: 1rem; border-radius: 8px; background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; font-weight: 600; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .kpi-card { padding: 1.25rem; border-radius: 12px; border: 1px solid #e2e8f0; background: #f8fafc; }
+    .kpi-label { font-size: 0.9rem; color: #475569; font-weight: 600; }
+    .kpi-value { font-size: 2.1rem; font-weight: 800; margin-top: 0.4rem; color: #1d4ed8; }
+    .skeleton { height: 2.1rem; width: 60%; margin-top: 0.45rem; border-radius: 8px; background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%); background-size: 200% 100%; animation: shimmer 1.2s infinite; }
+    @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+    button { padding: 0.55rem 1rem; border: none; border-radius: 8px; background: #2563eb; color: #fff; font-weight: 600; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Multi-API Executive Dashboard</h1>
+    <p>Loads <code>/users</code>, <code>/orders</code>, and <code>/products</code> concurrently via <code>fetch</code> + <code>Promise.all</code>.</p>
+  </header>
+
+  <main>
+    <div id="warningBanner" role="alert"></div>
+    <button type="button" id="refreshBtn">Refresh Dashboard</button>
+
+    <section class="kpi-grid" aria-label="Dashboard Totals">
+      <article class="kpi-card">
+        <div class="kpi-label">Total Users</div>
+        <div id="usersMetric" class="skeleton"></div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">Total Orders</div>
+        <div id="ordersMetric" class="skeleton"></div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">Total Products</div>
+        <div id="productsMetric" class="skeleton"></div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <small>Assignment 10 &bull; Q4: Multi-API Dashboard (Port 3004)</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

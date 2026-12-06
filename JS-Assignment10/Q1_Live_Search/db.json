@@ -1,0 +1,40 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "name": "Wireless Noise-Canceling Headphones",
+      "price": 129.99,
+      "image": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='90' viewBox='0 0 120 90'%3E%3Crect width='120' height='90' rx='10' fill='%23dbeafe'/%3E%3Ctext x='60' y='50' font-family='sans-serif' font-size='13' font-weight='bold' text-anchor='middle' fill='%231e40af'%3EHeadphones%3C/text%3E%3C/svg%3E"
+    },
+    {
+      "id": 2,
+      "name": "Mechanical Gaming Keyboard",
+      "price": 89.50,
+      "image": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='90' viewBox='0 0 120 90'%3E%3Crect width='120' height='90' rx='10' fill='%23ede9fe'/%3E%3Ctext x='60' y='50' font-family='sans-serif' font-size='13' font-weight='bold' text-anchor='middle' fill='%235b21b6'%3EKeyboard%3C/text%3E%3C/svg%3E"
+    },
+    {
+      "id": 3,
+      "name": "Ergonomic Wireless Mouse",
+      "price": 49.00,
+      "image": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='90' viewBox='0 0 120 90'%3E%3Crect width='120' height='90' rx='10' fill='%23dcfce7'/%3E%3Ctext x='60' y='50' font-family='sans-serif' font-size='13' font-weight='bold' text-anchor='middle' fill='%23166534'%3EMouse%3C/text%3E%3C/svg%3E"
+    },
+    {
+      "id": 4,
+      "name": "4K Ultra HD Monitor 27-inch",
+      "price": 329.00,
+      "image": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='90' viewBox='0 0 120 90'%3E%3Crect width='120' height='90' rx='10' fill='%23fef3c7'/%3E%3Ctext x='60' y='50' font-family='sans-serif' font-size='13' font-weight='bold' text-anchor='middle' fill='%2392400e'%3E4K Monitor%3C/text%3E%3C/svg%3E"
+    },
+    {
+      "id": 5,
+      "name": "USB-C Multiport Hub Adapter",
+      "price": 39.99,
+      "image": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='90' viewBox='0 0 120 90'%3E%3Crect width='120' height='90' rx='10' fill='%23fee2e2'/%3E%3Ctext x='60' y='50' font-family='sans-serif' font-size='13' font-weight='bold' text-anchor='middle' fill='%23991b1b'%3EUSB-C Hub%3C/text%3E%3C/svg%3E"
+    },
+    {
+      "id": 6,
+      "name": "Portable SSD 1TB NVMe",
+      "price": 109.00,
+      "image": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='90' viewBox='0 0 120 90'%3E%3Crect width='120' height='90' rx='10' fill='%23e0f2fe'/%3E%3Ctext x='60' y='50' font-family='sans-serif' font-size='13' font-weight='bold' text-anchor='middle' fill='%230369a1'%3E1TB SSD%3C/text%3E%3C/svg%3E"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "tasks": [
+    { "id": 1, "title": "Prepare REST API documentation", "priority": "High", "completed": false },
+    { "id": 2, "title": "Update weekly sprint board", "priority": "Low", "completed": true },
+    { "id": 3, "title": "Fix responsive navbar alignment", "priority": "Medium", "completed": false },
+    { "id": 4, "title": "Review pull requests for auth module", "priority": "High", "completed": true },
+    { "id": 5, "title": "Clean up deprecated CSS classes", "priority": "Low", "completed": false },
+    { "id": 6, "title": "Write unit tests for cart service", "priority": "Medium", "completed": false }
+  ]
+}

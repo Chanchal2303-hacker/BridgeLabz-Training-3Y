@@ -1,0 +1,12 @@
+{
+  "timetable": [
+    { "id": 1, "day": "Monday", "subject": "Data Structures & Algorithms", "faculty": "Dr. Anjali Deshmukh", "time": "09:00 AM - 10:00 AM" },
+    { "id": 2, "day": "Monday", "subject": "Web Technologies & jQuery", "faculty": "Prof. Rajesh Verma", "time": "11:00 AM - 12:00 PM" },
+    { "id": 3, "day": "Tuesday", "subject": "Database Management Systems", "faculty": "Dr. Suresh Nair", "time": "10:00 AM - 11:00 AM" },
+    { "id": 4, "day": "Tuesday", "subject": "Operating Systems", "faculty": "Prof. Kavita Rao", "time": "02:00 PM - 03:00 PM" },
+    { "id": 5, "day": "Wednesday", "subject": "Computer Networks", "faculty": "Dr. Amitabh Sen", "time": "09:30 AM - 10:30 AM" },
+    { "id": 6, "day": "Thursday", "subject": "Software Engineering", "faculty": "Prof. Meenakshi Iyer", "time": "11:30 AM - 12:30 PM" },
+    { "id": 7, "day": "Friday", "subject": "REST APIs & Microservices", "faculty": "Prof. Rajesh Verma", "time": "10:00 AM - 11:30 AM" },
+    { "id": 8, "day": "Friday", "subject": "Cloud Computing Lab", "faculty": "Dr. Vivek Kulkarni", "time": "02:00 PM - 04:00 PM" }
+  ]
+}
