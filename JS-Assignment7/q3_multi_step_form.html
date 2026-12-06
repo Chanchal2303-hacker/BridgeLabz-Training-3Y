@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q3 - Multi-Step Form</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: #f4f6f9;
+      color: #1f2937;
+      margin: 0;
+      padding: 40px 16px;
+    }
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+    h1 {
+      margin-top: 0;
+      font-size: 1.4rem;
+    }
+    .progress {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .step-badge {
+      flex: 1;
+      text-align: center;
+      padding: 8px;
+      border-radius: 8px;
+      background: #e5e7eb;
+      color: #4b5563;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .step-badge.active {
+      background: #2563eb;
+      color: #ffffff;
+    }
+    .step-badge.completed {
+      background: #10b981;
+      color: #ffffff;
+    }
+    .step-panel {
+      display: none;
+    }
+    .step-panel.active {
+      display: block;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    .error-text {
+      color: #dc2626;
+      font-size: 0.85rem;
+      min-height: 1.2em;
+      margin-top: 6px;
+    }
+    .nav-buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 18px;
+      gap: 10px;
+    }
+    button {
+      padding: 10px 18px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-back { background: #e5e7eb; color: #1f2937; }
+    .btn-next { background: #2563eb; color: #ffffff; margin-left: auto; }
+    .btn-reset { background: #10b981; color: #ffffff; margin-top: 14px; }
+    .summary-box {
+      display: none;
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      border-radius: 10px;
+      padding: 18px;
+    }
+    .summary-box.active {
+      display: block;
+    }
+    .summary-box h2 {
+      margin-top: 0;
+      color: #166534;
+      font-size: 1.2rem;
+    }
+    .summary-row {
+      margin: 8px 0;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>Multi-Step Registration</h1>
+
+    <div class="progress" id="progressBar">
+      <div class="step-badge active" data-step="0">1. Name</div>
+      <div class="step-badge" data-step="1">2. Email</div>
+      <div class="step-badge" data-step="2">3. Password</div>
+    </div>
+
+    <form id="multiStepForm" novalidate>
+      <!-- Step 1: Name -->
+      <div class="step-panel active" data-step="0">
+        <label for="nameInput">Full Name</label>
+        <input type="text" id="nameInput" placeholder="Enter your full name" />
+        <p class="error-text" id="nameError"></p>
+      </div>
+
+      <!-- Step 2: Email -->
+      <div class="step-panel" data-step="1">
+        <label for="emailInput">Email Address</label>
+        <input type="email" id="emailInput" placeholder="you@example.com" />
+        <p class="error-text" id="emailError"></p>
+      </div>
+
+      <!-- Step 3: Password -->
+      <div class="step-panel" data-step="2">
+        <label for="passwordInput">Password</label>
+        <input type="password" id="passwordInput" placeholder="Minimum 6 characters" />
+        <p class="error-text" id="passwordError"></p>
+      </div>
+
+      <div class="nav-buttons" id="navControls">
+        <button type="button" id="backBtn" class="btn-back">Back</button>
+        <button type="button" id="nextBtn" class="btn-next">Next</button>
+      </div>
+    </form>
+
+    <section id="summaryBox" class="summary-box" aria-live="polite">
+      <h2>Registration Summary</h2>
+      <div class="summary-row"><strong>Name:</strong> <span id="summaryName"></span></div>
+      <div class="summary-row"><strong>Email:</strong> <span id="summaryEmail"></span></div>
+      <div class="summary-row"><strong>Password:</strong> <span id="summaryPassword"></span></div>
+      <button type="button" id="startOverBtn" class="btn-reset">Start Over</button>
+    </section>
+  </main>
+
+  <script src="q3_multi_step_form.js"></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q7 - Mouse Path & Coordinates Logger</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: #f4f6f9;
+      color: #1f2937;
+      margin: 0;
+      padding: 40px 16px;
+    }
+    .container {
+      max-width: 500px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      text-align: center;
+    }
+    h1 {
+      margin-top: 0;
+      font-size: 1.4rem;
+    }
+    .coords-bar {
+      display: flex;
+      justify-content: space-around;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 16px;
+      font-family: monospace;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+    #trackingBox {
+      width: 400px;
+      height: 400px;
+      margin: 0 auto;
+      position: relative;
+      background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+      border: 2px solid #334155;
+      border-radius: 8px;
+      cursor: crosshair;
+      overflow: hidden;
+      user-select: none;
+    }
+    .red-dot {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #dc2626;
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 4px rgba(0, 0, 0, 0.4);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    .controls {
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+    }
+    .btn-clear {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 8px;
+      background: #374151;
+      color: #ffffff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>Mouse Path &amp; Coordinates Logger</h1>
+    <p>Move inside the 400&times;400 box for live coordinates. Double-click to drop a red dot.</p>
+
+    <div class="coords-bar">
+      <span>clientX: <span id="clientXValue">--</span></span>
+      <span>clientY: <span id="clientYValue">--</span></span>
+    </div>
+
+    <div id="trackingBox" aria-label="400 by 400 mouse tracking area"></div>
+
+    <div class="controls">
+      <span>Dots placed: <strong id="dotCount">0</strong></span>
+      <button type="button" id="clearDotsBtn" class="btn-clear">Clear Dots</button>
+    </div>
+  </main>
+
+  <script src="q7_mouse_tracker.js"></script>
+</body>
+</html>

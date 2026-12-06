@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q2 - Live Character Counter</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: #f4f6f9;
+      color: #1f2937;
+      margin: 0;
+      padding: 40px 16px;
+    }
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+    h1 {
+      margin-top: 0;
+      font-size: 1.4rem;
+    }
+    textarea {
+      width: 100%;
+      min-height: 140px;
+      padding: 12px;
+      border: 2px solid #d1d5db;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 1rem;
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    textarea:focus {
+      border-color: #2563eb;
+    }
+    .footer-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+    }
+    .counter {
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 6px 12px;
+      border-radius: 6px;
+      background: #e5e7eb;
+      color: #111827;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .counter.warning {
+      background: #fef08a;
+      color: #854d0e;
+    }
+    .counter.danger {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+    .btn-reset {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 8px;
+      background: #374151;
+      color: #ffffff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-reset:hover {
+      background: #1f2937;
+    }
+    .limit-notice {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: #b91c1c;
+      min-height: 1.2em;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>Live Character Counter</h1>
+    <p>Maximum 100 characters allowed. Warning appears at 20 characters remaining.</p>
+
+    <textarea
+      id="messageBox"
+      placeholder="Start typing your message here..."
+      aria-label="Message input"
+    ></textarea>
+
+    <div class="footer-bar">
+      <span id="charCounter" class="counter">100 characters remaining</span>
+      <button type="button" id="resetBtn" class="btn-reset">Reset</button>
+    </div>
+
+    <p id="limitNotice" class="limit-notice" aria-live="polite"></p>
+  </main>
+
+  <script src="q2_live_character_counter.js"></script>
+</body>
+</html>

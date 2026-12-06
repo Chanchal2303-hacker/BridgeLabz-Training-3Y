@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q6 - Real-Time Table Filter</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: #f4f6f9;
+      color: #1f2937;
+      margin: 0;
+      padding: 40px 16px;
+    }
+    .container {
+      max-width: 700px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+    h1 {
+      margin-top: 0;
+      font-size: 1.45rem;
+    }
+    .search-box {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 1rem;
+      margin-bottom: 18px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    th {
+      background: #f9fafb;
+      font-weight: 700;
+      color: #374151;
+    }
+    tbody tr:hover {
+      background: #f3f4f6;
+    }
+    .no-results {
+      display: none;
+      text-align: center;
+      padding: 20px;
+      color: #b91c1c;
+      font-weight: 600;
+      background: #fef2f2;
+      border-radius: 8px;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>Student Directory Filter</h1>
+    <input
+      type="search"
+      id="searchInput"
+      class="search-box"
+      placeholder="Search by student name, branch, or CGPA..."
+      aria-label="Filter students"
+    />
+
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Branch</th>
+          <th>CGPA</th>
+        </tr>
+      </thead>
+      <tbody id="studentTableBody">
+        <tr><td>Aarav Sharma</td><td>CSE</td><td>9.1</td></tr>
+        <tr><td>Priya Verma</td><td>ECE</td><td>8.7</td></tr>
+        <tr><td>Rohan Kulkarni</td><td>IT</td><td>8.4</td></tr>
+        <tr><td>Sneha Iyer</td><td>CSE</td><td>9.4</td></tr>
+        <tr><td>Vikram Patel</td><td>Mechanical</td><td>7.9</td></tr>
+        <tr><td>Ananya Nair</td><td>AI &amp; DS</td><td>9.2</td></tr>
+        <tr><td>Kabir Mehta</td><td>Civil</td><td>7.6</td></tr>
+        <tr><td>Divya Menon</td><td>EEE</td><td>8.5</td></tr>
+      </tbody>
+    </table>
+
+    <p id="noResultsMessage" class="no-results">No results found</p>
+  </main>
+
+  <script src="q6_table_filter.js"></script>
+</body>
+</html>

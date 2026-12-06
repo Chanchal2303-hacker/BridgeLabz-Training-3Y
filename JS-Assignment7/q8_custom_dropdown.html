@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q8 - Custom Dropdown</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: #f4f6f9;
+      color: #1f2937;
+      margin: 0;
+      padding: 40px 16px;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 440px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+    h1 {
+      margin-top: 0;
+      font-size: 1.4rem;
+    }
+    .dropdown {
+      position: relative;
+      width: 100%;
+      margin-top: 16px;
+    }
+    .dropdown-toggle {
+      width: 100%;
+      padding: 12px 14px;
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #111827;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+    .dropdown-toggle:focus {
+      outline: none;
+      border-color: #2563eb;
+    }
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      list-style: none;
+      margin: 0;
+      padding: 6px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+      display: none;
+      z-index: 50;
+    }
+    .dropdown.open .dropdown-menu {
+      display: block;
+    }
+    .dropdown-option {
+      padding: 10px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+    .dropdown-option:hover,
+    .dropdown-option.selected {
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-weight: 600;
+    }
+    .selected-output {
+      margin-top: 20px;
+      font-size: 0.92rem;
+      color: #4b5563;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>Custom Dropdown (No &lt;select&gt;)</h1>
+    <p>Uses a custom button + option list and closes on outside click during the capturing phase.</p>
+
+    <div class="dropdown" id="customDropdown">
+      <button
+        type="button"
+        id="dropdownButton"
+        class="dropdown-toggle"
+        aria-haspopup="listbox"
+        aria-expanded="false"
+      >
+        <span id="dropdownLabel">Choose your favorite language</span>
+        <span aria-hidden="true">&#9662;</span>
+      </button>
+
+      <ul class="dropdown-menu" id="dropdownMenu" role="listbox">
+        <li class="dropdown-option" role="option" data-value="JavaScript">JavaScript</li>
+        <li class="dropdown-option" role="option" data-value="TypeScript">TypeScript</li>
+        <li class="dropdown-option" role="option" data-value="Python">Python</li>
+        <li class="dropdown-option" role="option" data-value="Java">Java</li>
+        <li class="dropdown-option" role="option" data-value="Go">Go</li>
+      </ul>
+    </div>
+
+    <p class="selected-output">Selected value: <strong id="selectedReadout">None</strong></p>
+  </main>
+
+  <script src="q8_custom_dropdown.js"></script>
+</body>
+</html>
